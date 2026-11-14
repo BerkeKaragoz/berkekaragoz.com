@@ -54,11 +54,6 @@ export interface CaptureOptions {
    onEnded?: () => void
 }
 
-interface UserAgentDataLike {
-   brands?: { brand: string }[]
-   mobile?: boolean
-}
-
 const errorName = (error: unknown): string =>
    error && typeof error === "object" && "name" in error ? String(error.name) : ""
 
@@ -84,23 +79,14 @@ const watchEnded = (track: MediaStreamTrack, onEnded?: () => void) => {
    if (onEnded) track.addEventListener("ended", onEnded, { once: true })
 }
 
-/** Tab audio capture exists only in Chromium on desktop (Chrome, Edge, ...). */
-export const canShareTabAudio = (): boolean => {
-   if (typeof navigator === "undefined") return false
-   const devices = navigator.mediaDevices
-   if (!devices || typeof devices.getDisplayMedia !== "function") return false
-
-   const uaData = (navigator as Navigator & { userAgentData?: UserAgentDataLike })
-      .userAgentData
-   if (uaData && Array.isArray(uaData.brands) && uaData.brands.length > 0) {
-      return (
-         uaData.mobile !== true &&
-         uaData.brands.some((entry) => entry.brand === "Chromium")
-      )
-   }
-   const ua = navigator.userAgent
-   return /(Chrome|Chromium)\//.test(ua) && !/Mobile|Android/.test(ua)
-}
+/**
+ * Whether the browser can share a screen surface at all. Feature detection
+ * only: whether audio comes along is known once the user has picked, and a
+ * share without it ends as "noAudio".
+ */
+export const canShareTab = (): boolean =>
+   typeof navigator !== "undefined" &&
+   typeof navigator.mediaDevices?.getDisplayMedia === "function"
 
 /** Wait before the one retry of a mic the system couldn't open. */
 const BUSY_RETRY_MS = 800
@@ -156,7 +142,7 @@ export const openMic = async ({
 export const openTab = async ({
    onEnded,
 }: CaptureOptions = {}): Promise<TabCapture> => {
-   if (!canShareTabAudio()) return { ok: false, state: "unsupported" }
+   if (!canShareTab()) return { ok: false, state: "unsupported" }
 
    let stream: MediaStream
    try {

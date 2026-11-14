@@ -81,15 +81,6 @@ export const Controls = (props: ControlsProps) => {
                   <span className={`${styles.swatch} ${styles.swatchVoice}`} />
                   {t(`controls.mic.${state.mic}`)}
                </button>
-               {micError && (
-                  <p
-                     id={`${idPrefix}-mic-error`}
-                     className={styles.error}
-                     role="alert"
-                  >
-                     {micError}
-                  </p>
-               )}
             </div>
 
             <div className={styles.control}>
@@ -113,23 +104,35 @@ export const Controls = (props: ControlsProps) => {
                   <span className={`${styles.swatch} ${styles.swatchSong}`} />
                   {t(`controls.tab.${state.tab}`)}
                </button>
-               {unsupported && (
-                  <p id={`${idPrefix}-tab-unsupported`} className={styles.note}>
-                     {t("errors.unsupported", { context: platform })}
-                  </p>
-               )}
-               {tabError && (
-                  <p
-                     id={`${idPrefix}-tab-error`}
-                     className={styles.error}
-                     role="alert"
-                  >
-                     {tabError}
-                  </p>
-               )}
             </div>
             <p className={styles.caption}>{t("controls.headphones")}</p>
          </div>
+
+         {/* Under the row, full width: in a button's column a long message
+             widens the column and pushes the buttons apart. */}
+         {micError && (
+            <p
+               id={`${idPrefix}-mic-error`}
+               className={`${styles.error} mt-3`}
+               role="alert"
+            >
+               {micError}
+            </p>
+         )}
+         {unsupported && (
+            <p id={`${idPrefix}-tab-unsupported`} className={`${styles.note} mt-3`}>
+               {t("errors.unsupported")}
+            </p>
+         )}
+         {tabError && (
+            <p
+               id={`${idPrefix}-tab-error`}
+               className={`${styles.error} mt-3`}
+               role="alert"
+            >
+               {tabError}
+            </p>
+         )}
 
          {insecure && (
             <p id={`${idPrefix}-insecure`} className={`${styles.note} mt-3`}>

@@ -69,11 +69,9 @@
       "micBusy_ios": "The mic couldn't be opened. Another app may be using it, such as a call. End it and retry.",
       "micBusy_mac": "The mic couldn't be opened. Another app may be using it, or macOS may be blocking it (System Settings › Privacy & Security › Microphone). Fix that and retry.",
       "micBusy_windows": "The mic couldn't be opened. Another app may be using it, or Windows may be blocking it (Settings › Privacy & security › Microphone). Fix that and retry.",
-      "noTabAudio": "The tab was shared without audio. Share it again with “Also share tab audio” ticked.",
+      "noTabAudio": "The tab was shared without its audio. Share it again and turn on audio in the browser's sharing dialog. If the dialog has no audio option, this browser can't share a tab's sound.",
       "tabUnreadable": "The browser couldn’t capture that audio. This happens with some app windows. Share a browser tab instead.",
-      "unsupported": "Tab audio sharing only works in desktop Chrome and Edge.",
-      "unsupported_android": "Tab audio sharing doesn't work on Android. It needs Chrome or Edge on a computer.",
-      "unsupported_ios": "Tab audio sharing doesn't work on iPhone or iPad. It needs Chrome or Edge on a computer.",
+      "unsupported": "This browser can't share tabs. A browser on a computer usually can.",
       "insecure": "The browser only allows the mic and tab sharing on https or localhost. This page is open over plain http.",
       "generic": "Couldn't start. Retry."
    },
@@ -87,7 +85,7 @@
       "title": "About this tool",
       "use": {
          "title": "How to use it",
-         "inputs": "Press “Start mic” and allow the microphone. To add another tab's audio, press “Share a tab” and tick “Also share tab audio” in the browser's dialog. Use headphones, otherwise the mic also picks up the tab.",
+         "inputs": "Press “Start mic” and allow the microphone. To add another tab's audio, press “Share a tab” and turn on audio in the browser's sharing dialog (in Chrome: “Also share tab audio”). Use headphones, otherwise the mic also picks up the tab.",
          "graph": "The graph shows the last 8 seconds, with note names on both sides. The blue line is the mic and the orange line is the shared tab; the faint shading behind each line is its spectrum. The green band is the note nearest to the mic. A line gets thicker and slightly brighter as the sound gets louder, and fades a little when it is very quiet. The bar at the right edge shows the level of the mic in blue and of the tab in orange, in dBFS, relative to your microphone or the tab audio, with a tick for the level where the mic's pitch detection switches on.",
          "readout": "The readout gives the mic's note, how far it is from the nearest note in cents, and its frequency in Hz. At the end it gives the mic's level in dBFS; a dash means silence. While the mic is off and a tab is shared, it gives the tab's instead. A check mark appears within 15 cents.",
          "view": "“Range” sets how many octaves are visible. Drag the bar under the graph to change its height. “Full screen” shows only the tool."
@@ -108,7 +106,7 @@
       "support": {
          "title": "Browser support",
          "mic": "The mic needs your permission, and browsers only allow it on pages opened over https or localhost. If access is blocked, allow it in the site settings and retry.",
-         "tab": "Tab audio needs a desktop Chromium browser such as Chrome or Edge. In other browsers the “Share a tab” button is disabled.",
+         "tab": "Sharing a tab's audio needs a browser whose sharing dialog offers audio, which usually means one on a computer. Where the browser can't share at all, the “Share a tab” button is disabled.",
          "processing": "The page asks the browser to turn off echo cancellation, noise suppression and automatic gain. If one stays on, a note appears under the buttons. The “Full screen” button appears only where the browser supports it."
       }
    }

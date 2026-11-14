@@ -69,11 +69,9 @@
       "micBusy_ios": "Mikrofon açılamadı. Arama gibi başka bir uygulama kullanıyor olabilir. Onu bitirip tekrar deneyin.",
       "micBusy_mac": "Mikrofon açılamadı. Başka bir uygulama kullanıyor olabilir ya da macOS engelliyor olabilir (Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon). Bunu düzeltip tekrar deneyin.",
       "micBusy_windows": "Mikrofon açılamadı. Başka bir uygulama kullanıyor olabilir ya da Windows engelliyor olabilir (Ayarlar › Gizlilik ve güvenlik › Mikrofon). Bunu düzeltip tekrar deneyin.",
-      "noTabAudio": "Sekme sessiz paylaşıldı. “Sekme sesini de paylaş” işaretliyken tekrar paylaşın.",
+      "noTabAudio": "Sekme sesi olmadan paylaşıldı. Tekrar paylaşın ve tarayıcının paylaşım penceresinde sesi açın. Pencerede ses seçeneği yoksa bu tarayıcı sekme sesini paylaşamıyor.",
       "tabUnreadable": "Tarayıcı bu sesi yakalayamadı. Bazı uygulama pencerelerinde böyle olur. Bunun yerine bir tarayıcı sekmesi paylaşın.",
-      "unsupported": "Sekme sesi paylaşımı yalnızca masaüstü Chrome ve Edge'de çalışır.",
-      "unsupported_android": "Sekme sesi paylaşımı Android'de çalışmaz. Bilgisayarda Chrome ya da Edge gerekir.",
-      "unsupported_ios": "Sekme sesi paylaşımı iPhone ve iPad'de çalışmaz. Bilgisayarda Chrome ya da Edge gerekir.",
+      "unsupported": "Bu tarayıcı sekme paylaşamıyor. Bilgisayardaki bir tarayıcı genelde paylaşabilir.",
       "insecure": "Tarayıcı mikrofona ve sekme paylaşımına yalnızca https'te ya da localhost'ta izin verir. Bu sayfa düz http ile açık.",
       "generic": "Başlatılamadı. Tekrar deneyin."
    },
@@ -87,7 +85,7 @@
       "title": "Bu araç hakkında",
       "use": {
          "title": "Nasıl kullanılır",
-         "inputs": "“Mikrofonu aç” düğmesine basın ve mikrofona izin verin. Başka bir sekmenin sesini eklemek için “Sekme paylaş” düğmesine basın ve tarayıcının paylaşım penceresinde “Sekme sesini de paylaş” seçeneğini işaretleyin. Kulaklık kullanın, yoksa mikrofon sekmenin sesini de duyar.",
+         "inputs": "“Mikrofonu aç” düğmesine basın ve mikrofona izin verin. Başka bir sekmenin sesini eklemek için “Sekme paylaş” düğmesine basın ve tarayıcının paylaşım penceresinde sesi açın (Chrome'da: “Sekme sesini de paylaş”). Kulaklık kullanın, yoksa mikrofon sekmenin sesini de duyar.",
          "graph": "Grafik son 8 saniyeyi gösterir; nota adları iki yandadır. Mavi çizgi mikrofon, turuncu çizgi paylaşılan sekmedir; her çizginin arkasındaki soluk gölge o kaynağın spektrumudur. Yeşil bant, mikrofona en yakın notadır. Ses yükseldikçe çizgi kalınlaşır ve biraz daha açık renk olur; çok kısıkken hafifçe solar. Sağ kenardaki çubuk, mikrofonun (mavi) ve sekmenin (turuncu) düzeyini mikrofonunuza ya da sekme sesine göre dBFS olarak gösterir; yanındaki çentik, mikrofonda perde algılamanın açıldığı düzeydir.",
          "readout": "Gösterge mikrofonun notasını, en yakın notadan kaç sent saptığını ve frekansını Hz olarak verir. Sonunda mikrofonun ses düzeyini dBFS olarak gösterir; çizgi sessizlik demektir. Mikrofon kapalıyken bir sekme paylaşılıyorsa bunları sekme için verir. 15 sent içindeyken bir onay işareti çıkar.",
          "view": "“Aralık” kaç oktavın görüneceğini belirler. Grafiğin altındaki çubuğu sürükleyerek yüksekliğini değiştirin. “Tam ekran” yalnızca aracı gösterir."
@@ -108,7 +106,7 @@
       "support": {
          "title": "Tarayıcı desteği",
          "mic": "Mikrofon için izniniz gerekir; tarayıcılar buna yalnızca https ya da localhost üzerinden açılan sayfalarda izin verir. Erişim engelliyse site ayarlarından izin verip tekrar deneyin.",
-         "tab": "Sekme sesi için Chrome ya da Edge gibi Chromium tabanlı bir masaüstü tarayıcı gerekir. Diğer tarayıcılarda “Sekme paylaş” düğmesi devre dışıdır.",
+         "tab": "Sekme sesini paylaşmak için paylaşım penceresinde ses seçeneği sunan bir tarayıcı gerekir; bu genelde bilgisayardaki bir tarayıcıdır. Tarayıcı hiç paylaşım yapamıyorsa “Sekme paylaş” düğmesi devre dışıdır.",
          "processing": "Sayfa, tarayıcıdan yankı engellemeyi, gürültü bastırmayı ve otomatik kazancı kapatmasını ister. Biri açık kalırsa düğmelerin altında bir not çıkar. “Tam ekran” düğmesi yalnızca tarayıcının desteklediği yerde görünür."
       }
    }

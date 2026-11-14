@@ -9,7 +9,7 @@ jest.mock("next-i18next", () => ({
    useTranslation: () => ({
       t: (key: string, options?: { context?: string }) => {
          const variant = `${key}_${options?.context}`
-         return ["errors.unsupported_android"].includes(variant) ? variant : key
+         return ["errors.micSystemDenied_android"].includes(variant) ? variant : key
       },
    }),
 }))
@@ -20,7 +20,7 @@ const WINDOWS_UA =
    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 
 const state: EngineState = {
-   mic: "off",
+   mic: "systemDenied",
    tab: "unsupported",
    latency: { voice: 0, song: 0 },
    warnings: [],
@@ -34,13 +34,18 @@ const renderControls = (ua: string) => {
 afterEach(() => jest.restoreAllMocks())
 
 describe("Controls platform messages", () => {
-   it("shows the Android tab message on Android", () => {
+   it("shows the Android steps on Android", () => {
       renderControls(ANDROID_UA)
-      expect(screen.getByText("errors.unsupported_android")).toBeInTheDocument()
+      expect(screen.getByText("errors.micSystemDenied_android")).toBeInTheDocument()
    })
 
-   it("shows the base tab message on a desktop", () => {
+   it("shows the base message where there are no platform steps", () => {
       renderControls(WINDOWS_UA)
+      expect(screen.getByText("errors.micSystemDenied")).toBeInTheDocument()
+   })
+
+   it("names no browser when tabs can't be shared", () => {
+      renderControls(ANDROID_UA)
       expect(screen.getByText("errors.unsupported")).toBeInTheDocument()
    })
 })

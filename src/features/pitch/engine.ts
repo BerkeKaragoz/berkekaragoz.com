@@ -1,5 +1,5 @@
 import {
-   canShareTabAudio,
+   canShareTab,
    openMic,
    openTab,
    stopStream,
@@ -35,7 +35,7 @@ const noop = () => {}
 export const createPitchEngine = (): PitchEngine => {
    let state: EngineState = {
       mic: "off",
-      tab: canShareTabAudio() ? "off" : "unsupported",
+      tab: canShareTab() ? "off" : "unsupported",
       latency: { voice: 0, song: 0 },
       warnings: [],
    }
@@ -203,7 +203,7 @@ export const createPitchEngine = (): PitchEngine => {
 
    const start = async (source: Source): Promise<void> => {
       if (disposed || wired[source] || sourceState(source) === "starting") return
-      if (source === "song" && !canShareTabAudio()) {
+      if (source === "song" && !canShareTab()) {
          setState({ tab: "unsupported" })
          return
       }

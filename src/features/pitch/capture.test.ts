@@ -97,7 +97,29 @@ describe("openMic on a busy device", () => {
    })
 })
 
+const FIREFOX_UA =
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"
+
 describe("openTab", () => {
+   it("asks any browser that has getDisplayMedia, not only Chromium", async () => {
+      setNavigator()
+      jest.spyOn(navigator, "userAgent", "get").mockReturnValue(FIREFOX_UA)
+      getDisplayMedia.mockResolvedValue(
+         fakeStream([fakeTrack("video"), fakeTrack("audio")])
+      )
+      expect(await openTab()).toMatchObject({ ok: true })
+      expect(getDisplayMedia).toHaveBeenCalledTimes(1)
+   })
+
+   it("is unsupported only without getDisplayMedia", async () => {
+      setNavigator()
+      Object.defineProperty(navigator, "mediaDevices", {
+         configurable: true,
+         value: { getUserMedia },
+      })
+      expect(await openTab()).toEqual({ ok: false, state: "unsupported" })
+   })
+
    it("stops the share and returns noAudio without an audio track", async () => {
       setNavigator()
       const video = fakeTrack("video")
