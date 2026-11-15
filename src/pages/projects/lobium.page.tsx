@@ -10,7 +10,7 @@ import LinkBox from "@/components/atomic/LinkBox/LinkBox"
 import PlusBand from "@/components/molecular/PlusBand/PlusBand"
 import { GetStaticProps, NextPage } from "next"
 import { COMMON_TNS, PAGES_TNS } from "@/lib/i18n/consts"
-import { DEFAULT_LOCALE } from "@/lib/utils/consts"
+import { DEFAULT_LOCALE, HOST_URL } from "@/lib/utils/consts"
 import { serverSideTranslations } from "next-i18next/serverSideTranslations"
 
 const ImageCard: React.FC<{ src: string }> = (props) => {
@@ -40,6 +40,21 @@ const LobiumPage: NextPage = () => (
             content="Lobium provides tournaments across competitive games while improving tournament organization technologies."
             name="description"
          />
+         <meta content={`${HOST_URL}/projects/lobium`} property="og:url" />
+         <meta content="website" property="og:type" />
+         <meta content="Lobium | Berke Karagöz" property="og:title" />
+         <meta
+            content="Lobium provides tournaments across competitive games while improving tournament organization technologies."
+            property="og:description"
+         />
+         <meta content={`${HOST_URL}/og/lobium.png`} property="og:image" />
+         <meta content="1200" property="og:image:width" />
+         <meta content="630" property="og:image:height" />
+         <meta
+            content="Lobium tournament stage creator: a team list beside a single-elimination bracket in three rounds."
+            property="og:image:alt"
+         />
+         <meta content="summary_large_image" name="twitter:card" />
          <link href="/favicon.ico" rel="icon" />
       </Head>
       <Header />

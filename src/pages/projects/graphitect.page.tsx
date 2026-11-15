@@ -10,7 +10,7 @@ import { MDXRemoteSerializeResult } from "next-mdx-remote"
 import { serializeWithAppOptions } from "@/lib/api/blog-client"
 import { RenderMDX } from "@/lib/utils/MDX"
 import { COMMON_TNS, PAGES_TNS } from "@/lib/i18n/consts"
-import { DEFAULT_LOCALE } from "@/lib/utils/consts"
+import { DEFAULT_LOCALE, HOST_URL } from "@/lib/utils/consts"
 import { serverSideTranslations } from "next-i18next/serverSideTranslations"
 import "highlight.js/styles/atom-one-dark.css"
 
@@ -120,6 +120,21 @@ const GraphitectPage: NextPage<{ samples: Sample[] }> = ({ samples }) => (
             content="A node editor for code. Functions are cards, the graph is a text file, and saving writes plain source."
             name="description"
          />
+         <meta content={`${HOST_URL}/projects/graphitect`} property="og:url" />
+         <meta content="website" property="og:type" />
+         <meta content="Graphitect | Berke Karagöz" property="og:title" />
+         <meta
+            content="A node editor for code. Functions are cards, the graph is a text file, and saving writes plain source."
+            property="og:description"
+         />
+         <meta content={`${HOST_URL}/og/graphitect.png`} property="og:image" />
+         <meta content="1200" property="og:image:width" />
+         <meta content="630" property="og:image:height" />
+         <meta
+            content="Graphitect node editor running an image pipeline, with the title and the line: functions are cards, the graph is a text file."
+            property="og:image:alt"
+         />
+         <meta content="summary_large_image" name="twitter:card" />
          <link href="/favicon.ico" rel="icon" />
       </Head>
       <Header />
@@ -138,8 +153,8 @@ const GraphitectPage: NextPage<{ samples: Sample[] }> = ({ samples }) => (
             <div className="grid gap-6 mt-8 sm:grid-cols-2">
                <Point title="Nodes">
                   Graphitect is language agnostic: a function with an{" "}
-                  <code className="code">@node</code> comment becomes a card,
-                  whether it&apos;s Rust, Python, Go, TypeScript, C# or C++.
+                  <code className="code">@node</code> comment becomes a card, whether
+                  it&apos;s Rust, Python, Go, TypeScript, C# or C++.
                </Point>
                <Point title="The graph file">
                   The graph is saved as <code className="code">main.gph</code>, a
@@ -147,9 +162,9 @@ const GraphitectPage: NextPage<{ samples: Sample[] }> = ({ samples }) => (
                   file updates the cards.
                </Point>
                <Point title="Running">
-                  Run keeps the program loaded, so a changed value or wire runs
-                  again without a rebuild. Each card shows whether it ran, and the
-                  error if it failed.
+                  Run keeps the program loaded, so a changed value or wire runs again
+                  without a rebuild. Each card shows whether it ran, and the error if
+                  it failed.
                </Point>
                <Point title="Output">
                   <kbd className="code">Ctrl+S</kbd> writes plain source that builds

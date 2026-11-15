@@ -10,6 +10,7 @@
       "stage:sites": "node scripts/stage-sites-build.mjs",
       "postbuild": "next-sitemap && pnpm feed",
       "feed": "node scripts/generate-feed.mjs",
+      "og": "node scripts/og-images.mjs",
       "start": "next start",
       "test": "jest --watch",
       "test:once": "jest --verbose",

@@ -1,7 +1,8 @@
 {
    "meta": {
       "title": "Pitch graph | E. Berke Karagöz",
-      "description": "Live pitch of your microphone and of audio playing in another tab, on one graph."
+      "description": "Live pitch of your microphone and of audio playing in another tab, on one graph.",
+      "ogImageAlt": "A live pitch graph: an orange line for the shared tab and a blue line for the mic, over a green nearest-note band."
    },
    "intro": {
       "title": "Pitch graph",

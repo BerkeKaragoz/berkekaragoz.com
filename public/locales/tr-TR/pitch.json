@@ -1,7 +1,8 @@
 {
    "meta": {
       "title": "Perde grafiği | E. Berke Karagöz",
-      "description": "Mikrofonunuzun ve başka bir sekmede çalan sesin canlı perdesi, tek grafikte."
+      "description": "Mikrofonunuzun ve başka bir sekmede çalan sesin canlı perdesi, tek grafikte.",
+      "ogImageAlt": "Canlı perde grafiği: paylaşılan sekme için turuncu, mikrofon için mavi çizgi ve yeşil en yakın nota bandı."
    },
    "intro": {
       "title": "Perde grafiği",

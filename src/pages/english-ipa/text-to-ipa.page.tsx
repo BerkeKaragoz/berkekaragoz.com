@@ -1330,8 +1330,8 @@ const IpaPage: NextPage = () => {
             <meta property="og:title" content={t("meta.ogTitle")} />
             <meta property="og:description" content={t("meta.ogDescription")} />
             <meta property="og:image" content={`${HOST_URL}/og.png`} />
-            <meta property="og:image:width" content="1792" />
-            <meta property="og:image:height" content="896" />
+            <meta property="og:image:width" content="1730" />
+            <meta property="og:image:height" content="909" />
             <meta property="og:image:alt" content={t("meta.ogImageAlt")} />
             <meta name="twitter:card" content="summary_large_image" />
             <link href="/favicon.ico" rel="icon" />

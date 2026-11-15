@@ -17,6 +17,7 @@ import {
 import { createSimulatedEngine } from "@/features/pitch/simulatedEngine"
 import type { EngineState, PitchEngine } from "@/features/pitch/types"
 import { useCanonicalUrl } from "@/lib/i18n/useCanonicalUrl"
+import { HOST_URL } from "@/lib/utils/consts"
 import { NextPage } from "next"
 import { useTranslation } from "next-i18next"
 import Head from "next/head"
@@ -303,6 +304,11 @@ const PitchPage: NextPage = () => {
             <meta property="og:type" content="website" />
             <meta property="og:title" content={t("meta.title")} />
             <meta property="og:description" content={t("meta.description")} />
+            <meta property="og:image" content={`${HOST_URL}/og/pitch-graph.png`} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+            <meta property="og:image:alt" content={t("meta.ogImageAlt")} />
+            <meta name="twitter:card" content="summary_large_image" />
             <link href="/favicon.ico" rel="icon" />
          </Head>
 
