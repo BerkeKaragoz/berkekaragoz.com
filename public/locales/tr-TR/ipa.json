@@ -1,17 +1,17 @@
 {
    "meta": {
       "title": "Learn English IPA | E. Berke Karagöz",
-      "description": "İngilizcedeki 44 sesi öğrenin, sesleri tek başına ve kelime içinde dinleyin, İngilizce metinleri tarayıcınızda IPA'ya çevirin.",
+      "description": "Britanya İngilizcesinin 44 sesini tek başına ve kelime içinde dinleyin, İngilizce metni tarayıcınızda IPA'ya çevirin.",
       "converterTitle": "Text to English IPA | E. Berke Karagöz",
-      "converterDescription": "İngilizce metni tarayıcınızda IPA'ya çevirin, tamamını dinleyin ve kelimeleri seslerine ayırın.",
-      "ogTitle": "İngilizce IPA — Dinleyin, okuyun, söyleyin",
-      "ogDescription": "İngilizce sesleri öğrenmek ve metinleri IPA'ya çevirmek için pratik bir rehber.",
-      "ogImageAlt": "Ortada /reɪn/ telaffuzu, çevresinde İngilizce IPA ses kartları."
+      "converterDescription": "İngilizce metni IPA'ya çevirin ve sesli dinleyin. Tarayıcınızda çalışır.",
+      "ogTitle": "İngilizce IPA",
+      "ogDescription": "İngilizce metni IPA'ya çevirin, 44 sesin her birini dinleyin.",
+      "ogImageAlt": "weather kelimesi ve IPA yazılışı /ˈweðə/, seslerine ayrılmış: w, e, ð ve ə."
    },
    "hero": {
-      "eyebrow": "Britanya İngilizcesi · 44 ses · Tarayıcıda çalışır",
-      "title": "İngilizce telaffuzu adım adım öğrenin.",
-      "description": "Kendi metninizi IPA'ya çevirin. Dilerseniz İngilizcedeki her sesi tek başına veya bir kelimenin içinde de dinleyin."
+      "eyebrow": "Britanya İngilizcesi",
+      "title": "İngilizce IPA",
+      "description": "İngilizce metni IPA'ya çevirin ya da 44 sesin her birini tek başına ve bir kelime içinde dinleyin."
    },
    "toolLabel": "İngilizce IPA aracı",
    "tabs": {
@@ -57,7 +57,7 @@
       "eyebrow": "IPA'yı okumayı öğrenin",
       "title": "Telaffuzu etkileyen işaretler",
       "summary": "Vurgu, uzunluk, hece ve tonlama",
-      "intro": "Bu işaretler bir sesin nasıl okunacağını açıklar. Metni IPA'ya çevirdiğinizde yalnızca gereken işaretler gösterilir.",
+      "intro": "Çevirici yalnızca kelimenin gerektirdiği işaretleri gösterir.",
       "items": {
          "stress": {
             "name": "Vurgu",
@@ -113,8 +113,8 @@
       "pronunciation": "Telaffuz seçeneği",
       "soundBySound": "Kelimedeki sesler",
       "unknownHelp": "Kelimeyi farklı bir biçimde yazmayı veya sözlükteki kök hâlini aramayı deneyin.",
-      "predictionHelp": "Mavi alt çizgi, telaffuzun kelimenin yazımından tahmin edildiğini gösterir. Bazı söyleyiş farkları yansımayabilir.",
-      "dictionaryCredit": "Britfone 100.0.1 · Standart İngilizce telaffuz sözlüğü"
+      "predictionHelp": "Mavi alt çizgi, telaffuzun yazımdan tahmin edildiğini gösterir. Yanlış olabilir.",
+      "dictionaryCredit": "Sözlük: Britfone 100.0.1"
    },
    "converterGuide": {
       "title": "IPA'ya çevirme aracı hakkında",

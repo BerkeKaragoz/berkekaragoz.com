@@ -1,17 +1,17 @@
 {
    "meta": {
-      "title": "Learn English IPA | E. Berke Karagöz",
-      "description": "Learn all 44 English IPA sounds, hear each sound in isolation and in a word, and convert English text to IPA in your browser.",
+      "title": "English IPA sounds | E. Berke Karagöz",
+      "description": "Hear the 44 sounds of British English IPA, alone and in a word, and convert English text to IPA in your browser.",
       "converterTitle": "Text to English IPA | E. Berke Karagöz",
-      "converterDescription": "Convert English text to IPA in your browser, hear the full pronunciation, and explore each sound.",
-      "ogTitle": "English IPA. Hear it. Read it. Use it.",
-      "ogDescription": "A focused English IPA sound guide and browser-based text converter.",
-      "ogImageAlt": "English IPA sound cards around the pronunciation /reɪn/."
+      "converterDescription": "Convert English text to British English IPA and hear it read aloud. Runs in your browser.",
+      "ogTitle": "English IPA",
+      "ogDescription": "Convert English text to IPA and hear each of the 44 sounds.",
+      "ogImageAlt": "The word weather and its IPA, /ˈweðə/, split into its sounds w, e, ð and ə."
    },
    "hero": {
-      "eyebrow": "British English · 44 sounds · Browser-based",
-      "title": "English pronunciation, written sound by sound.",
-      "description": "Convert your own text to IPA, or hear each English sound alone and in a word."
+      "eyebrow": "British English",
+      "title": "English IPA",
+      "description": "Convert English text to IPA, or hear each of the 44 sounds alone and in a word."
    },
    "toolLabel": "IPA tool",
    "tabs": {
@@ -57,7 +57,7 @@
       "eyebrow": "Reading IPA",
       "title": "Marks that change or describe a sound",
       "summary": "Stress, length, syllables and pitch",
-      "intro": "These marks add information to IPA symbols. Only the marks needed for a word appear in the converter.",
+      "intro": "The converter shows only the marks a word needs.",
       "items": {
          "stress": {
             "name": "Stress",
@@ -113,8 +113,8 @@
       "pronunciation": "Pronunciation",
       "soundBySound": "Sound by sound",
       "unknownHelp": "Keep this spelling as written, or try the base form of the word.",
-      "predictionHelp": "The blue underline means this pronunciation was estimated from the spelling and may not capture every variation.",
-      "dictionaryCredit": "Dictionary: Britfone 100.0.1 · Standard English pronunciation"
+      "predictionHelp": "A blue underline means the pronunciation was estimated from the spelling. It may be wrong.",
+      "dictionaryCredit": "Dictionary: Britfone 100.0.1"
    },
    "converterGuide": {
       "title": "About the converter",

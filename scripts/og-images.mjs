@@ -52,42 +52,49 @@ const fileToDataUri = async (rel) => {
 
 // ------------------------------------------------------------------ fonts
 
-const WEIGHTS = [400, 600, 700]
+const FAMILIES = [
+   { name: "Saira", weights: [400, 600, 700] },
+   // Saira has no IPA glyphs; Source Code Pro covers ˈ ð ə.
+   { name: "Source Code Pro", weights: [400, 600] },
+   // Proportional IPA for the big line: in monospace ˈ takes a full cell and reads as a gap.
+   { name: "Noto Sans", weights: [500] },
+]
 
-const loadFonts = async () => {
+const loadFamily = async ({ name, weights }) => {
    await mkdir(FONT_DIR, { recursive: true })
-   const files = WEIGHTS.map((w) => path.join(FONT_DIR, `saira-${w}.ttf`))
+   const slug = name.toLowerCase().replace(/ /g, "-")
+   const files = weights.map((w) => path.join(FONT_DIR, `${slug}-${w}.ttf`))
    if (!files.every(existsSync)) {
       // An old UA makes Google Fonts answer with truetype instead of woff2.
       const css = await (
          await fetch(
-            "https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700",
-            {
-               headers: { "User-Agent": "Mozilla/4.0" },
-            }
+            `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, "+")}:wght@${weights.join(";")}`,
+            { headers: { "User-Agent": "Mozilla/4.0" } }
          )
       ).text()
       const blocks = css.split("@font-face").slice(1)
-      for (const [i, w] of WEIGHTS.entries()) {
+      for (const [i, w] of weights.entries()) {
          const block = blocks.find((b) =>
             new RegExp(`font-weight:\\s*${w}\\b`).test(b)
          )
          const url = block?.match(/url\(([^)]+)\)/)?.[1]
          if (!url || !/\.ttf/.test(url))
-            throw new Error(`No truetype url for Saira ${w}: ${url}`)
+            throw new Error(`No truetype url for ${name} ${w}: ${url}`)
          const res = await fetch(url)
          await writeFile(files[i], Buffer.from(await res.arrayBuffer()))
       }
    }
    return Promise.all(
-      WEIGHTS.map(async (w, i) => ({
-         name: "Saira",
+      weights.map(async (w, i) => ({
+         name,
          data: await readFile(files[i]),
          weight: w,
          style: "normal",
       }))
    )
 }
+
+const loadFonts = async () => (await Promise.all(FAMILIES.map(loadFamily))).flat()
 
 // ------------------------------------------------------- pitch graph hero
 
@@ -401,6 +408,76 @@ const CARDS = [
       },
    },
    {
+      name: "english-ipa",
+      title: "English IPA",
+      tagline: "Convert English text to IPA and hear each of the 44 sounds.",
+      footer: "berkekaragoz.com/english-ipa",
+      layout: "bottom",
+      hero: async () => {
+         const mono = (style, text) =>
+            div({ fontFamily: "Source Code Pro", ...style }, text)
+         const chip = (sound) =>
+            mono(
+               {
+                  fontSize: 52,
+                  flexShrink: 0,
+                  whiteSpace: "nowrap",
+                  fontWeight: 600,
+                  color: "#7dd3fc",
+                  backgroundColor: "rgba(56,189,248,0.14)",
+                  border: "2px solid rgba(56,189,248,0.6)",
+                  borderRadius: 16,
+                  padding: "6px 18px",
+                  marginRight: 14,
+               },
+               "/" + sound + "/"
+            )
+         const width = 690
+         const height = 380
+         return {
+            left: 520,
+            top: 270,
+            width,
+            height,
+            children: [
+               panelEl({
+                  left: 0,
+                  top: 0,
+                  width,
+                  height,
+                  style: { flexDirection: "column", padding: "30px 40px" },
+                  children: [
+                     div(
+                        {
+                           fontSize: 40,
+                           color: "#94a3b8",
+                           fontWeight: 400,
+                           flexShrink: 0,
+                        },
+                        "weather"
+                     ),
+                     mono(
+                        {
+                           fontFamily: "Noto Sans",
+                           fontSize: 140,
+                           fontWeight: 500,
+                           color: C.slate50,
+                           lineHeight: 1.15,
+                           flexShrink: 0,
+                        },
+                        "/ˈweðə/"
+                     ),
+                     div(
+                        { marginTop: 14, alignItems: "flex-start", flexShrink: 0 },
+                        ...["w", "e", "ð", "ə"].map(chip)
+                     ),
+                  ],
+               }),
+            ],
+         }
+      },
+   },
+   {
       name: "lobium",
       title: "Lobium",
       tagline: "Tournament management bundle for competitive games.",
@@ -459,6 +536,7 @@ const frame = (card, hero) => {
          lineHeight: 1.25,
          marginTop: 20,
          maxWidth: side ? 500 : 960,
+         textWrap: "balance",
       },
       card.tagline
    )
