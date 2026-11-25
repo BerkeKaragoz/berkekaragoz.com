@@ -23,10 +23,14 @@ import {
    hasGoogleChoice,
    openGoogleSettings,
    releaseGoogleMessage,
+   sendAnalyticsEvent,
    startAds,
    startAnalytics,
    watchTcf,
 } from "./google"
+
+/** GA4 event: the visitor allowed analytics in our banner or Google's. Its name is also set in GA4. */
+const CONSENT_ACCEPT_EVENT = "consent_accept"
 
 /**
  * - `detecting`: waiting to learn whether Google's TCF message covers this visitor.
@@ -115,8 +119,12 @@ const newId = () =>
       ? crypto.randomUUID()
       : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
 
-/** Starts what the visitor allowed. Withdrawing something already running reloads the page. */
-const apply = (next: Grants) => {
+/**
+ * Starts what the visitor allowed. Withdrawing something already running
+ * reloads the page. `justChosen` marks a choice made on this page, not one
+ * read back on load, so only that one counts as an acceptance in GA4.
+ */
+const apply = (next: Grants, justChosen = false) => {
    const before = consentMachine.data.grants
    consentMachine.event.decide(next)
    if (revoked(before, next)) {
@@ -124,7 +132,11 @@ const apply = (next: Grants) => {
       window.location.reload()
       return
    }
-   if (next.analytics && !before.analytics) startAnalytics()
+   if (next.analytics && !before.analytics) {
+      startAnalytics()
+      // Queued after GA4's config, so it goes out once gtag.js loads.
+      if (justChosen) sendAnalyticsEvent(CONSENT_ACCEPT_EVENT)
+   }
    if (next.ads && !before.ads) {
       // A TCF decision always grants "ads" here (tcfGrants), whatever the
       // visitor chose, so only our banner's choice may reach consent mode.
@@ -185,7 +197,7 @@ const onTcData = (data: TcData) => {
    // Google's message covers this visitor from now on, so a choice saved from
    // our banner no longer counts, on this load or the next.
    if (takingOver) forgetOwnChoice()
-   if (tcfDecided(data)) apply(tcfGrants(data))
+   if (tcfDecided(data)) apply(tcfGrants(data), data.eventStatus === "useractioncomplete")
    else if (takingOver && consentMachine.data.decided) {
       // A choice from our banner is in effect: one applied on load
       // (startConsent), or one made on this page before Google's tool spoke
@@ -247,7 +259,7 @@ export const decideOwn = (grants: Grants) => {
    writeOwnChoice(choice)
    recordOwnChoice(choice)
    consentMachine.event.closeBanner()
-   apply(allowed)
+   apply(allowed, true)
 }
 
 /** The footer's "Cookie settings": reopens whichever banner this visitor gets. */

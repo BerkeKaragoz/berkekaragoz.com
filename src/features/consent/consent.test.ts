@@ -24,6 +24,7 @@ jest.mock("./google", () => {
       startAds: jest.fn(),
       grantAdConsent: jest.fn(),
       startAnalytics: jest.fn(),
+      sendAnalyticsEvent: jest.fn(() => true),
       clearAnalyticsCookies: jest.fn(),
    }
 })
@@ -34,8 +35,8 @@ const STORAGE_KEY = "consent"
 const load = async () => {
    jest.resetModules()
    const google = jest.requireMock("./google") as { tcf: Tcf } & Record<string, jest.Mock>
-   const { consentMachine, startConsent } = await import("./consent")
-   return { google, consentMachine, startConsent }
+   const { consentMachine, startConsent, decideOwn } = await import("./consent")
+   return { google, consentMachine, startConsent, decideOwn }
 }
 
 const storeOwnChoice = (grants: Grants) =>
@@ -160,5 +161,63 @@ describe("startConsent", () => {
       expect(consentMachine.data).toMatchObject({ mode: "detecting", decided: false })
       expect(google.watchTcf).not.toHaveBeenCalled()
       expect(google.startAds).not.toHaveBeenCalled()
+   })
+})
+
+describe("consent_accept", () => {
+   const ANALYTICS_PURPOSES = { publisher: { consents: { 1: true, 8: true, 9: true } } }
+
+   beforeEach(() => {
+      window.localStorage.clear()
+      jest.clearAllMocks()
+      global.fetch = jest.fn(() => Promise.resolve({})) as jest.Mock
+   })
+
+   it("goes out when the visitor allows analytics in our banner", async () => {
+      const { google, startConsent, decideOwn } = await load()
+      startConsent()
+      decideOwn({ analytics: true, ads: true })
+      expect(google.sendAnalyticsEvent).toHaveBeenCalledWith("consent_accept")
+      expect(google.sendAnalyticsEvent).toHaveBeenCalledTimes(1)
+   })
+
+   it("doesn't go out for a choice without analytics", async () => {
+      const { google, startConsent, decideOwn } = await load()
+      startConsent()
+      decideOwn({ analytics: false, ads: false })
+      expect(google.sendAnalyticsEvent).not.toHaveBeenCalled()
+   })
+
+   it("doesn't go out again when a saved choice applies on load", async () => {
+      storeOwnChoice({ analytics: true, ads: true })
+      const { google, startConsent } = await load()
+      startConsent()
+      expect(google.startAnalytics).toHaveBeenCalledTimes(1)
+      expect(google.sendAnalyticsEvent).not.toHaveBeenCalled()
+   })
+
+   it("goes out when the visitor allows analytics in Google's message", async () => {
+      const { google, startConsent } = await load()
+      google.hasGoogleChoice.mockReturnValue(true)
+      startConsent()
+      google.tcf.onData?.({
+         gdprApplies: true,
+         eventStatus: "useractioncomplete",
+         ...ANALYTICS_PURPOSES,
+      })
+      expect(google.sendAnalyticsEvent).toHaveBeenCalledWith("consent_accept")
+   })
+
+   it("doesn't go out for Google's stored decision", async () => {
+      const { google, startConsent } = await load()
+      google.hasGoogleChoice.mockReturnValue(true)
+      startConsent()
+      google.tcf.onData?.({
+         gdprApplies: true,
+         eventStatus: "tcloaded",
+         ...ANALYTICS_PURPOSES,
+      })
+      expect(google.startAnalytics).toHaveBeenCalledTimes(1)
+      expect(google.sendAnalyticsEvent).not.toHaveBeenCalled()
    })
 })
