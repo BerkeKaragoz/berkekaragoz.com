@@ -669,6 +669,8 @@
 .ipaResult {
    @apply py-8 overflow-visible font-monospace text-2xl leading-relaxed sm:text-4xl;
    overflow-wrap: anywhere;
+   /* Keep the pasted text's line breaks, blank lines and spacing. */
+   white-space: pre-wrap;
 }
 
 .ipaWord {
