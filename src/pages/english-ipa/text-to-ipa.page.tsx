@@ -658,6 +658,10 @@ const ConverterView = ({
       const storedInput = window.sessionStorage.getItem(CONVERTER_INPUT_KEY)
       if (storedInput !== null) setInput(storedInput)
       setInputHydrated(true)
+      // Convert what the box will show on entry: the restored text, else the
+      // example. Later conversion is deliberate.
+      void convert(storedInput ?? EXAMPLE_TEXT)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [])
 
    useEffect(() => {
@@ -667,9 +671,7 @@ const ConverterView = ({
    }, [input, inputHydrated])
 
    /** Converts the input. Resolves to whether it did, for `onConvert`. */
-   const convert = async () => {
-      const sourceText = input
-
+   const convert = async (sourceText = input) => {
       if (!sourceText.trim()) {
          setTokens([])
          setSelectedIndex(null)
@@ -725,12 +727,6 @@ const ConverterView = ({
    const convertForVisitor = async () => {
       if (await convert()) onConvert()
    }
-
-   useEffect(() => {
-      void convert()
-      // The example is converted once on entry; later conversion is deliberate.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-   }, [])
 
    const ipaText = tokens
       .map((token, index) => {
